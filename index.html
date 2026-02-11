@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaAdieu - A Virtual Farewell Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .demo-tab {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .demo-tab-active {
+            background-color: #e0e7ff; /* indigo-100 */
+            color: #4f46e5; /* indigo-700 */
+        }
+        .demo-tab-inactive {
+            color: #475569; /* slate-600 */
+        }
+        .demo-tab:hover:not(.demo-tab-active) {
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-enter {
+            animation: modal-enter 0.3s ease-out;
+        }
+        @keyframes modal-enter {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold gradient-text">MetaAdieu</a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#features" class="text-slate-600 hover:text-indigo-600 transition">Features</a>
+                <a href="#demo" class="text-slate-600 hover:text-indigo-600 transition">Demo</a>
+                <a href="#contact" class="text-slate-600 hover:text-indigo-600 transition">Contact</a>
+                <button id="createEventBtn" class="bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-indigo-600 transition shadow">Create Event</button>
+            </div>
+            <div class="md:hidden">
+                <button class="text-slate-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="container mx-auto px-6 py-16 md:py-24 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">Celebrate Milestones, Virtually.</h1>
+        <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">MetaAdieu provides an immersive and heartfelt virtual farewell experience. Create a personalized event with a memory wall, guestbook, live speeches, and more.</p>
+        <div class="mt-8">
+            <button id="getStartedBtn" class="bg-indigo-500 text-white font-bold px-8 py-4 rounded-lg hover:bg-indigo-600 transition-transform transform hover:scale-105 shadow-lg">Get Started for Free</button>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features" class="bg-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">All-in-One Farewell Platform</h2>
+                <p class="mt-2 text-slate-600">Everything you need to host an unforgettable virtual event.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Cards -->
+                <div class="bg-slate-50 p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-500 mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Customizable Events</h3>
+                    <p class="text-slate-600">Personalize your event with unique themes, banners, and color schemes to match the occasion.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-500 mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Interactive Memory Wall</h3>
+                    <p class="text-slate-600">A collaborative canvas for guests to share photos, videos, and cherished memories in real-time.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-500 mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 3l-5 5-5-5"></path></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Digital Guestbook</h3>
+                    <p class="text-slate-600">An elegant space for attendees to write heartfelt messages and farewell notes for the guest of honor.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-500 mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Live Broadcast Stage</h3>
+                    <p class="text-slate-600">A dedicated virtual stage for speeches and presentations, ensuring everyone has a front-row seat.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-500 mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Real-time Interaction</h3>
+                    <p class="text-slate-600">Engage with guests through live chat and emoji reactions, making the event lively and interactive.</p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-lg card-hover">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-100 text-indigo-500 mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg></div>
+                    <h3 class="text-xl font-bold mb-2">Automated Keepsake</h3>
+                    <p class="text-slate-600">Automatically compile memories and messages into a beautiful PDF keepsake to cherish forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restructured Demo Section -->
+    <section id="demo" class="bg-slate-100 py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">See It In Action</h2>
+                <p class="mt-2 text-slate-600">Experience a sample farewell event for our fictional colleague, Alex.</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden max-w-6xl mx-auto">
+                <div class="p-4 bg-slate-50 border-b flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-800">Farewell, Alex Johnson!</h3>
+                        <p class="text-sm text-slate-500">Acme Corporation</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                         <div class="flex -space-x-2 overflow-hidden">
+                            <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://i.pravatar.cc/40?img=1" alt="Participant 1">
+                            <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://i.pravatar.cc/40?img=2" alt="Participant 2">
+                            <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://i.pravatar.cc/40?img=3" alt="Participant 3">
+                         </div>
+                         <span class="text-sm font-medium text-slate-600">+12 others</span>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row min-h-[600px]">
+                    <nav id="demo-tabs" class="w-full md:w-60 bg-slate-50/75 border-r border-slate-200 p-4 space-y-2">
+                        <button data-target="demo-memory-wall" class="demo-tab demo-tab-active w-full"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>Memory Wall</button>
+                        <button data-target="demo-guestbook" class="demo-tab demo-tab-inactive w-full"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 3l-5 5-5-5"></path></svg>Guestbook</button>
+                        <button data-target="demo-live-stage" class="demo-tab demo-tab-inactive w-full"><svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>Live Stage</button>
+                    </nav>
+                    <main class="flex-1 p-6 md:p-8 bg-white">
+                        <div id="demo-memory-wall" class="demo-tab-content fade-in">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Memory Wall</h3><div class="mb-4">
+    <input id="memoryText" type="text"
+        placeholder="Write a memory..."
+        class="w-full border p-2 rounded mb-2">
+
+    <button
+        onclick="addMemory('EVT1234', document.getElementById('memoryText').value)"
+        class="bg-indigo-500 text-white px-4 py-2 rounded">
+        Add Memory
+    </button>
+</div>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="bg-slate-50 rounded-lg overflow-hidden card-hover"><img src="https://placehold.co/400x300/a5b4fc/ffffff?text=Team+Lunch" alt="Team Lunch" class="w-full h-32 object-cover"><div class="p-4"><p class="text-sm">"Remember that amazing team lunch? Going to miss you, Alex!"</p><p class="text-xs text-slate-500 mt-2">- Sarah Lee</p></div></div>
+                                <div class="bg-slate-50 rounded-lg overflow-hidden card-hover"><img src="https://placehold.co/400x300/818cf8/ffffff?text=Project+Launch" alt="Project Launch" class="w-full h-32 object-cover"><div class="p-4"><p class="text-sm">"Couldn't have launched Project Phoenix without you. Best of luck!"</p><p class="text-xs text-slate-500 mt-2">- Mike Chen</p></div></div>
+                                <div class="bg-slate-50 rounded-lg overflow-hidden card-hover"><img src="https://placehold.co/400x300/a5b4fc/ffffff?text=Holiday+Party" alt="Holiday Party" class="w-full h-32 object-cover"><div class="p-4"><p class="text-sm">"The office won't be the same. Keep in touch!"</p><p class="text-xs text-slate-500 mt-2">- Emily Rose</p></div></div>
+                            </div>
+                        </div>
+                        <div id="demo-guestbook" class="demo-tab-content hidden fade-in">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Guestbook Messages</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4"><img class="w-10 h-10 rounded-full" src="https://i.pravatar.cc/40?img=4" alt="Jane Doe"><div class="flex-1"><p class="font-semibold text-slate-800">Jane Doe</p><div class="bg-slate-100 p-3 rounded-lg mt-1"><p>"Alex, it's been a pleasure. Wishing you nothing but success!"</p></div></div></div>
+                                <div class="flex items-start space-x-4"><img class="w-10 h-10 rounded-full" src="https://i.pravatar.cc/40?img=5" alt="Ben Carter"><div class="flex-1"><p class="font-semibold text-slate-800">Ben Carter</p><div class="bg-indigo-50 p-3 rounded-lg mt-1"><p>"So sad to see you go, but excited for your next chapter! Thanks for being a great mentor."</p></div></div></div>
+                            </div>
+                        </div>
+                        <div id="demo-live-stage" class="demo-tab-content hidden fade-in">
+                           <h3 class="text-2xl font-bold text-slate-800 mb-4">Live Stage</h3>
+                           <div class="bg-slate-900 rounded-lg aspect-video flex items-center justify-center text-white"><div class="text-center"><svg class="w-16 h-16 mx-auto text-slate-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg><p class="mt-2">Live Speeches Starting Soon</p></div></div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-2xl font-bold">MetaAdieu</p>
+            <p class="mt-2 text-slate-400">Making every farewell memorable.</p>
+            <p class="mt-4 text-sm text-slate-500">&copy; 2025 MetaAdieu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Get Started Modal -->
+    <div id="getStartedModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md modal-enter relative">
+            <button id="closeGetStarted" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <h2 class="text-2xl font-bold text-center text-slate-800 mb-6">Join or Create</h2>
+            <div class="space-y-4">
+                <div class="border border-slate-200 rounded-lg p-4"><label for="meetId" class="block text-sm font-medium text-slate-700">Join with a code</label><div class="mt-2 flex space-x-2"><input type="text" id="meetId" placeholder="Enter event code" class="flex-grow border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"><button class="bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-indigo-600 transition shadow-sm">Join</button></div></div>
+                <div class="text-center text-slate-400">OR</div>
+                <div class="border border-slate-200 rounded-lg p-4 text-center"><p class="text-sm font-medium text-slate-700 mb-2">Don't have an account?</p><button id="showCreateAccountBtn" class="w-full bg-slate-700 text-white font-semibold px-4 py-2 rounded-lg hover:bg-slate-800 transition shadow-sm">Create a Free Account</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg modal-enter relative">
+             <button id="closeCreateEvent" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Create a New Farewell Event</h2>
+            <form action="#" method="POST" class="space-y-4">
+                <div><label for="eventTitle" class="block text-sm font-medium text-slate-700">Event Title</label><input type="text" id="eventTitle" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                 <div><label for="institutionName" class="block text-sm font-medium text-slate-700">Institution / Company Name</label><input type="text" id="institutionName" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                <div><label for="guestOfHonor" class="block text-sm font-medium text-slate-700">Guest of Honor</label><input type="text" id="guestOfHonor" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                 <div><label for="eventDate" class="block text-sm font-medium text-slate-700">Event Date & Time</label><input type="datetime-local" id="eventDate" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                <div class="pt-4"><button type="submit" class="w-full bg-indigo-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-600 transition shadow-lg">Generate Event</button></div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Create Account Modal -->
+    <div id="createAccountModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md modal-enter relative">
+            <button id="closeCreateAccount" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <h2 class="text-2xl font-bold text-center text-slate-800 mb-6">Create Your Free Account</h2>
+            <form action="#" method="POST" class="space-y-4">
+                <div><label for="fullName" class="block text-sm font-medium text-slate-700">Full Name</label><input type="text" id="fullName" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                <div><label for="email" class="block text-sm font-medium text-slate-700">Email Address</label><input type="email" id="email" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                <div><label for="password" class="block text-sm font-medium text-slate-700">Password</label><input type="password" id="password" class="mt-1 block w-full border-slate-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></div>
+                <div class="pt-2"><button type="submit" class="w-full bg-slate-700 text-white font-bold py-3 px-4 rounded-lg hover:bg-slate-800 transition shadow-lg">Sign Up</button></div>
+                <p class="text-center text-sm text-slate-500">Already have an account? <a href="#" id="backToJoin" class="font-medium text-indigo-600 hover:text-indigo-500">Log in</a></p>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Demo Tab Functionality ---
+        const demoTabs = document.getElementById('demo-tabs');
+        if (demoTabs) {
+            const demoTabContents = document.querySelectorAll('.demo-tab-content');
+            demoTabs.addEventListener('click', (event) => {
+                const clickedTab = event.target.closest('button');
+                if (!clickedTab) return;
+
+                demoTabs.querySelectorAll('button').forEach(tab => {
+                    tab.classList.remove('demo-tab-active');
+                    tab.classList.add('demo-tab-inactive');
+                });
+                clickedTab.classList.add('demo-tab-active');
+                clickedTab.classList.remove('demo-tab-inactive');
+
+                const targetId = clickedTab.dataset.target;
+                demoTabContents.forEach(content => {
+                    content.id === targetId ? content.classList.remove('hidden') : content.classList.add('hidden');
+                });
+            });
+        }
+        
+        // --- Modal Functionality ---
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const createEventBtn = document.getElementById('createEventBtn');
+        const showCreateAccountBtn = document.getElementById('showCreateAccountBtn');
+        const backToJoinBtn = document.getElementById('backToJoin');
+
+        const getStartedModal = document.getElementById('getStartedModal');
+        const createEventModal = document.getElementById('createEventModal');
+        const createAccountModal = document.getElementById('createAccountModal');
+
+        const closeGetStartedBtn = document.getElementById('closeGetStarted');
+        const closeCreateEventBtn = document.getElementById('closeCreateEvent');
+        const closeCreateAccountBtn = document.getElementById('closeCreateAccount');
+
+        const openModal = (modal) => modal.classList.remove('hidden');
+        const closeModal = (modal) => modal.classList.add('hidden');
+
+        getStartedBtn.addEventListener('click', () => openModal(getStartedModal));
+        createEventBtn.addEventListener('click', () => openModal(createEventModal));
+        
+        showCreateAccountBtn.addEventListener('click', () => {
+            closeModal(getStartedModal);
+            openModal(createAccountModal);
+        });
+
+        backToJoinBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(createAccountModal);
+            openModal(getStartedModal);
+        });
+
+        closeGetStartedBtn.addEventListener('click', () => closeModal(getStartedModal));
+        closeCreateEventBtn.addEventListener('click', () => closeModal(createEventModal));
+        closeCreateAccountBtn.addEventListener('click', () => closeModal(createAccountModal));
+        
+        [getStartedModal, createEventModal, createAccountModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal);
+            });
+        });
+/* ---------------- MEMORY WALL (Frontend → Backend) ---------------- */
+async function addMemory(eventCode, message) {
+    try {
+        await fetch("http://localhost:5000/api/memory-wall", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                event_code: eventCode,
+                message: message
+            })
+        });
+        alert("Memory added!");
+    } catch (error) {
+        alert("Backend not connected");
+        console.error(error);
+    }
+}
+
+   
+const form = document.querySelector("form");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = {
+    event_title: document.getElementById("eventTitle").value,
+    institution_name: document.getElementById("institutionName").value,
+    guest_of_honor: document.getElementById("guestOfHonor").value,
+    event_datetime: document.getElementById("eventDate").value
+  };
+
+  try {
+    const response = await fetch("http://localhost:5000/api/create-event", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    alert(result.message);
+    form.reset();
+  } catch (error) {
+    alert("Backend not responding");
+  }
+});
+ </script>
+
+</body>
+</html>
